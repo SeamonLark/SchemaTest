@@ -1,0 +1,63 @@
+{
+    "$schema": "http://json-schema.org/draft/2020-12/schema",
+    "title": "Petro request",
+    "description": "Data poziadavky petrol transakcie",
+    "type": "object",
+    "properties": {
+        "uuid": {
+            "type": "string",
+            "$comment": "Jednoznacny identifikator transakcie uuid v7",
+            "maxLength": 36
+        },
+       "TermBaseData": {"$ref": "https://raw.githubusercontent.com/SeamonLark/SchemaTest/refs/heads/main/BaseV1.jschema#/$defs/TerminalBaseReqData"},
+       "PurchaseInfo": {"$ref": "#/$defs/PurchaseInfo"},
+       "PurchaseItems": {"$ref": "#/$defs/PurchaseItems"},
+       "EMVData": {"$ref": "#/$defs/EMVData"}
+    },
+    "$defs": {
+         "PurchaseInfo": {
+            "type": "object",
+            "properties": {
+                "DriverCode": {"type": "string"},
+                "VehicleCode": {"type": "string"},
+                "Odometer": {"type": "string"},
+                "AdditionalInfo": {"type": "string"}
+            }
+        },
+        "PurchaseItems": {
+            "type": "array",
+            "items": {
+                "properties": {
+                    "PurchItem": {
+                        "type": "object",
+                        "properties": {
+                            "Code": {
+                                "type": "integer",
+                                "$comment": "kod tovaru podla POS"
+                            },
+                            "Amount": {
+                                "type": "integer",
+                                "$comment": "Jednotkova cena tovaru v stotinach meny"
+                            },
+                            "volume": {
+                                "type": "integer",
+                                "$comment": "Mnozstvo tovaru v stotinach"
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "EMVData": {
+            "type": "object",
+            "properties": {
+                "FieldP": {"type": "string"},
+                "FieldQ": {"type": "string"}
+            }
+        }
+    },
+    "required": [
+        "uuid",
+        "TermBaseData"
+    ]
+}
